@@ -8,6 +8,7 @@ import {
   KeyboardAvoidingView,
   Modal,
   Platform,
+  Pressable,
   SafeAreaView,
   ScrollView,
   StyleSheet,
@@ -46,6 +47,7 @@ function SearchModal({ visible, onClose, onSearch }) {
 
   function handleSearch() {
     onSearch({ fish, passport, jshshir, rassrochkaId });
+    onClose();
   }
 
   function handleClear() {
@@ -54,16 +56,18 @@ function SearchModal({ visible, onClose, onSearch }) {
     setJshshir('');
     setRassrochkaId('');
     onSearch({ fish: '', passport: '', jshshir: '', rassrochkaId: '' });
+    onClose();
   }
 
   return (
     <Modal visible={visible} animationType="slide" transparent statusBarTranslucent>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <TouchableOpacity style={styles.searchOverlay} activeOpacity={1} onPress={onClose}>
-          <TouchableOpacity activeOpacity={1} style={styles.searchSheet}>
+        <View style={styles.searchOverlay}>
+          <Pressable style={StyleSheet.absoluteFill} onPress={onClose} />
+          <View style={styles.searchSheet}>
             <View style={styles.searchHandle} />
             <View style={styles.searchHeader}>
-              <Text style={styles.searchTitle}>Izlash</Text>
+              <Text style={styles.searchTitle}>To'lov qabul qilish — Izlash</Text>
               <TouchableOpacity onPress={onClose} style={styles.closeBtn}>
                 <Ionicons name="close" size={22} color={C.text} />
               </TouchableOpacity>
@@ -71,7 +75,7 @@ function SearchModal({ visible, onClose, onSearch }) {
 
             <ScrollView keyboardShouldPersistTaps="handled">
               <View style={styles.searchForm}>
-                <Text style={styles.fieldLabel}>F.I.SH</Text>
+                <Text style={styles.fieldLabel}>F.I.SH.</Text>
                 <TextInput
                   style={styles.searchInput}
                   placeholder="F.I.SH orqali"
@@ -80,7 +84,7 @@ function SearchModal({ visible, onClose, onSearch }) {
                   onChangeText={setFish}
                 />
 
-                <Text style={styles.fieldLabel}>Passport</Text>
+                <Text style={styles.fieldLabel}>Passport seriya raqami</Text>
                 <TextInput
                   style={styles.searchInput}
                   placeholder="AB1234567"
@@ -117,11 +121,12 @@ function SearchModal({ visible, onClose, onSearch }) {
                 <Text style={styles.clearBtnText}>Tozalash</Text>
               </TouchableOpacity>
               <TouchableOpacity style={styles.searchBtn} onPress={handleSearch}>
+                <Ionicons name="search" size={16} color="#fff" />
                 <Text style={styles.searchBtnText}>Izlash</Text>
               </TouchableOpacity>
             </View>
-          </TouchableOpacity>
-        </TouchableOpacity>
+          </View>
+        </View>
       </KeyboardAvoidingView>
     </Modal>
   );
@@ -166,8 +171,9 @@ function TolovFilterModal({ visible, onClose, onApply, contracts }) {
   return (
     <Modal visible={visible} animationType="slide" transparent statusBarTranslucent>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <TouchableOpacity style={tf.overlay} activeOpacity={1} onPress={onClose}>
-          <TouchableOpacity activeOpacity={1} style={tf.sheet}>
+        <View style={tf.overlay}>
+          <Pressable style={StyleSheet.absoluteFill} onPress={onClose} />
+          <View style={tf.sheet}>
             <View style={tf.handle} />
             <View style={tf.hdr}>
               <Text style={tf.title}>To'lovlarni filter</Text>
@@ -177,18 +183,20 @@ function TolovFilterModal({ visible, onClose, onApply, contracts }) {
             </View>
             <ScrollView keyboardShouldPersistTaps="handled" style={{ flex: 1 }}>
               <View style={tf.form}>
-                <Text style={tf.lbl}>F.I.SH</Text>
+                <Text style={tf.lbl}>F.I.SH.</Text>
                 <TextInput style={tf.inp} placeholder="To'liq ism sharif" placeholderTextColor="#9CA3AF" value={fish} onChangeText={setFish} />
-                <Text style={tf.lbl}>Passport</Text>
+                <Text style={tf.lbl}>Passport seriya raqami</Text>
                 <TextInput style={tf.inp} placeholder="AA1234567" placeholderTextColor="#9CA3AF" value={passport} onChangeText={(v) => setPassport(v.toUpperCase())} autoCapitalize="characters" />
                 <Text style={tf.lbl}>Holat</Text>
-                <View style={tf.chips}>
-                  {TOLOV_HOLAT.map((opt) => (
-                    <TouchableOpacity key={opt.value} style={[tf.chip, holat === opt.value && tf.chipActive]} onPress={() => setHolat(opt.value)}>
-                      <Text style={[tf.chipTxt, holat === opt.value && tf.chipTxtActive]}>{opt.label}</Text>
-                    </TouchableOpacity>
-                  ))}
-                </View>
+                <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+                  <View style={tf.chips}>
+                    {TOLOV_HOLAT.map((opt) => (
+                      <TouchableOpacity key={opt.value} style={[tf.chip, holat === opt.value && tf.chipActive]} onPress={() => setHolat(opt.value)}>
+                        <Text style={[tf.chipTxt, holat === opt.value && tf.chipTxtActive]}>{opt.label}</Text>
+                      </TouchableOpacity>
+                    ))}
+                  </View>
+                </ScrollView>
                 <View style={tf.row}>
                   <View style={{ flex: 1 }}>
                     <Text style={tf.lbl}>Sanadan</Text>
@@ -222,8 +230,8 @@ function TolovFilterModal({ visible, onClose, onApply, contracts }) {
                 <Text style={tf.applyTxt}>Izlash</Text>
               </TouchableOpacity>
             </View>
-          </TouchableOpacity>
-        </TouchableOpacity>
+          </View>
+        </View>
       </KeyboardAvoidingView>
     </Modal>
   );
@@ -961,6 +969,9 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     backgroundColor: C.primary,
     alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'center',
+    gap: 6,
   },
   searchBtnText: { color: '#fff', fontWeight: '700', fontSize: 15 },
 

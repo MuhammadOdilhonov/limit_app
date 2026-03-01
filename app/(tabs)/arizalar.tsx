@@ -10,6 +10,7 @@ import {
   KeyboardAvoidingView,
   Modal,
   Platform,
+  Pressable,
   SafeAreaView,
   ScrollView,
   StyleSheet,
@@ -35,9 +36,9 @@ const C = {
 const STATUS_OPTIONS = [
   { label: 'Barchasi', value: '' },
   { label: 'Bekor qilindi', value: 'bekor' },
-  { label: 'Tekshiruv', value: 'tekshiruv' },
-  { label: 'Shaxs tasdiq', value: 'shaxs_tasdiq' },
-  { label: 'Karta birik', value: 'karta_birik' },
+  { label: 'Tekshiruv jarayonida', value: 'tekshiruv' },
+  { label: 'Shaxsni tasdiqlash kutilmoqda', value: 'shaxs_tasdiq' },
+  { label: 'Karta briktirilish kutilmoqda', value: 'karta_birik' },
   { label: 'Tasdiqlandi', value: 'tasdiqlandi' },
 ];
 
@@ -85,8 +86,9 @@ function ArizaFilterModal({ visible, onClose, onApply, initial = null }) {
   return (
     <Modal visible={visible} animationType="slide" transparent statusBarTranslucent>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <TouchableOpacity style={fStyles.overlay} activeOpacity={1} onPress={onClose}>
-          <TouchableOpacity activeOpacity={1} style={fStyles.sheet}>
+        <View style={fStyles.overlay}>
+          <Pressable style={StyleSheet.absoluteFill} onPress={onClose} />
+          <View style={fStyles.sheet}>
             <View style={fStyles.handle} />
             <View style={fStyles.hdr}>
               <Text style={fStyles.title}>Filter</Text>
@@ -96,9 +98,9 @@ function ArizaFilterModal({ visible, onClose, onApply, initial = null }) {
             </View>
             <ScrollView keyboardShouldPersistTaps="handled" style={{ flex: 1 }}>
               <View style={fStyles.form}>
-                <Text style={fStyles.lbl}>F.I.SH</Text>
+                <Text style={fStyles.lbl}>F.I.SH.</Text>
                 <TextInput style={fStyles.inp} placeholder="To'liq ism sharif" placeholderTextColor="#9CA3AF" value={fish} onChangeText={setFish} />
-                <Text style={fStyles.lbl}>Passport seriya va raqami</Text>
+                <Text style={fStyles.lbl}>Passport seriya raqami</Text>
                 <TextInput style={fStyles.inp} placeholder="AA1234567" placeholderTextColor="#9CA3AF" value={passport} onChangeText={(v) => setPassport(v.toUpperCase())} autoCapitalize="characters" />
                 <Text style={fStyles.lbl}>JSHSHIR</Text>
                 <TextInput style={fStyles.inp} placeholder="14 xonali raqam" placeholderTextColor="#9CA3AF" value={jshshir} onChangeText={(v) => setJshshir(v.replace(/\D/g, '').slice(0, 14))} keyboardType="numeric" />
@@ -145,8 +147,8 @@ function ArizaFilterModal({ visible, onClose, onApply, initial = null }) {
                 <Text style={fStyles.applyTxt}>Izlash</Text>
               </TouchableOpacity>
             </View>
-          </TouchableOpacity>
-        </TouchableOpacity>
+          </View>
+        </View>
       </KeyboardAvoidingView>
     </Modal>
   );

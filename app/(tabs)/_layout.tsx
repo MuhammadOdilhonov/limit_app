@@ -1,11 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View, Platform } from 'react-native';
 
-const ACTIVE = '#1B2A4A';
-const INACTIVE = '#9CA3AF';
-const ACTIVE_BG = '#EEF2FF';
+const ACTIVE_BG = '#1B2A4A';
+const ACTIVE_TINT = '#FFFFFF';
+const INACTIVE_TINT = '#1B2A4A';
 
 type TabIconProps = {
   focused: boolean;
@@ -20,9 +20,11 @@ function TabIcon({ focused, name, activeName, label }: TabIconProps) {
       <Ionicons
         name={focused ? activeName : name}
         size={22}
-        color={focused ? ACTIVE : INACTIVE}
+        color={focused ? ACTIVE_TINT : INACTIVE_TINT}
       />
-      <Text style={[styles.tabLabel, { color: focused ? ACTIVE : INACTIVE }]} numberOfLines={1}>{label}</Text>
+      <Text style={[styles.tabLabel, { color: focused ? ACTIVE_TINT : INACTIVE_TINT }]} numberOfLines={1}>
+        {label}
+      </Text>
     </View>
   );
 }
@@ -40,7 +42,7 @@ export default function TabLayout() {
         name="arizalar"
         options={{
           tabBarIcon: ({ focused }) => (
-            <TabIcon focused={focused} name="document-text-outline" activeName="document-text" label="Arizalar" />
+            <TabIcon focused={focused} name="file-tray-outline" activeName="file-tray" label="Arizalar" />
           ),
         }}
       />
@@ -48,7 +50,7 @@ export default function TabLayout() {
         name="shartnomalar"
         options={{
           tabBarIcon: ({ focused }) => (
-            <TabIcon focused={focused} name="clipboard-outline" activeName="clipboard" label="Shartnomalar" />
+            <TabIcon focused={focused} name="cash-outline" activeName="cash" label="Shartnomalar" />
           ),
         }}
       />
@@ -78,31 +80,33 @@ const styles = StyleSheet.create({
   tabBar: {
     backgroundColor: '#FFFFFF',
     borderTopWidth: 1,
-    borderTopColor: '#E5E7EB',
-    height: 68,
-    paddingBottom: 6,
-    paddingTop: 6,
-    elevation: 8,
+    borderTopColor: '#F3F4F6',
+    height: Platform.OS === 'ios' ? 88 : 74,
+    paddingBottom: Platform.OS === 'ios' ? 24 : 10,
+    paddingTop: 10,
+    paddingHorizontal: 8,
+    elevation: 10,
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: -2 },
-    shadowOpacity: 0.06,
-    shadowRadius: 8,
+    shadowOffset: { width: 0, height: -3 },
+    shadowOpacity: 0.05,
+    shadowRadius: 10,
   },
   tabItem: {
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 4,
-    paddingVertical: 5,
-    borderRadius: 10,
-    gap: 2,
-    flex: 1,
+    height: 50,
+    paddingHorizontal: 8,
+    borderRadius: 14,
+    gap: 3,
+    minWidth: 72,
   },
   tabItemActive: {
     backgroundColor: ACTIVE_BG,
+    paddingHorizontal: 16,
+    minWidth: 90,
   },
   tabLabel: {
-    fontSize: 10,
-    fontWeight: '600',
-    letterSpacing: 0.2,
+    fontSize: 12,
+    fontWeight: '500',
   },
 });

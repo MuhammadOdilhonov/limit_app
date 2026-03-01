@@ -8,6 +8,7 @@ import {
   KeyboardAvoidingView,
   Modal,
   Platform,
+  Pressable,
   SafeAreaView,
   ScrollView,
   StyleSheet,
@@ -62,8 +63,9 @@ function ContractFilterModal({ visible, onClose, onApply }) {
   return (
     <Modal visible={visible} animationType="slide" transparent statusBarTranslucent>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <TouchableOpacity style={sf.overlay} activeOpacity={1} onPress={onClose}>
-          <TouchableOpacity activeOpacity={1} style={sf.sheet}>
+        <View style={sf.overlay}>
+          <Pressable style={StyleSheet.absoluteFill} onPress={onClose} />
+          <View style={sf.sheet}>
             <View style={sf.handle} />
             <View style={sf.hdr}>
               <Text style={sf.title}>Filter</Text>
@@ -73,9 +75,9 @@ function ContractFilterModal({ visible, onClose, onApply }) {
             </View>
             <ScrollView keyboardShouldPersistTaps="handled" style={{ flex: 1 }}>
               <View style={sf.form}>
-                <Text style={sf.lbl}>F.I.SH</Text>
+                <Text style={sf.lbl}>F.I.SH.</Text>
                 <TextInput style={sf.inp} placeholder="To'liq ism sharif" placeholderTextColor="#9CA3AF" value={fish} onChangeText={setFish} />
-                <Text style={sf.lbl}>Passport seriya va raqami</Text>
+                <Text style={sf.lbl}>Passport seriya raqami</Text>
                 <TextInput style={sf.inp} placeholder="AA1234567" placeholderTextColor="#9CA3AF" value={passport} onChangeText={(v) => setPassport(v.toUpperCase())} autoCapitalize="characters" />
                 <Text style={sf.lbl}>Shartnoma ID</Text>
                 <TextInput style={sf.inp} placeholder="64189" placeholderTextColor="#9CA3AF" value={contractId} onChangeText={(v) => setContractId(v.replace(/\D/g, ''))} keyboardType="numeric" />
@@ -110,8 +112,8 @@ function ContractFilterModal({ visible, onClose, onApply }) {
                 <Text style={sf.applyTxt}>Izlash</Text>
               </TouchableOpacity>
             </View>
-          </TouchableOpacity>
-        </TouchableOpacity>
+          </View>
+        </View>
       </KeyboardAvoidingView>
     </Modal>
   );
